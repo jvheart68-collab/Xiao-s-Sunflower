@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Xiao’s Sunflower Profile</title>
+<meta name="claude:search" content="A private, Facebook-style profile page for a girlfriend with a sunflower and yellow theme. Has tabs for a timeline wall with posts, likes and comments, a photo gallery with albums and lightbox, an About page with a days-together counter, and an Our Story timeline. Data is saved in the browser with backup and restore.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFC926;--g:#E8A200;--c:#FFF8E1;--t:#4A2C0A;--card:#fff;--mut:#8a6a3a;--line:#f1dfa6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c:#1e1606;--t:#fdf0cc;--card:#2b210c;--mut:#d1b878;--line:#4a3a14}}
+:root[data-theme="dark"]{--c:#1e1606;--t:#fdf0cc;--card:#2b210c;--mut:#d1b878;--line:#4a3a14}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--c);color:var(--t);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 12px 30px}
+h1,h2,.brand{font-family:Pacifico,cursive;font-weight:400;margin:0}
+.cover{position:relative;height:230px;border-radius:0 0 22px 22px;overflow:hidden;box-shadow:0 6px 18px #e8a20040}
+.cover svg{width:100%;height:100%;display:block}
+.brand{position:absolute;top:12px;left:16px;font-size:20px;color:#fff;text-shadow:0 2px 6px #4a2c0a99}
+.petal{position:absolute;top:-20px;width:10px;height:16px;background:var(--y);border-radius:50% 50% 50% 0;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(270px) rotate(360deg) translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}*{animation:none!important}}
+.av{position:relative;width:132px;height:132px;margin:-66px 0 0 24px;border-radius:50%;border:5px solid var(--card);background:var(--y);display:flex;align-items:center;justify-content:center;font-size:60px;cursor:pointer;overflow:hidden;box-shadow:0 4px 14px #0003}
+.av img{width:100%;height:100%;object-fit:cover}
+.av span{position:absolute;bottom:0;left:0;right:0;background:#4a2c0a99;color:#fff;font-size:11px;text-align:center;padding:2px;opacity:0;transition:.2s}.av:hover span,.av:focus-within span{opacity:1}
+.info{padding:6px 24px 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between}
+h1{font-size:34px;color:var(--g)}.tag{margin:0;font-weight:600}.rel{margin:0;color:var(--mut);font-size:14px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:8px 16px;background:var(--y);color:#4a2c0a;cursor:pointer;display:inline-block}
+button:hover,.btn:hover{background:var(--g)}button.ghost,.btn.ghost{background:transparent;border:2px solid var(--y);color:var(--t)}
+button.sm{padding:3px 10px;font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;background:var(--card);border-radius:16px;padding:6px;box-shadow:0 2px 10px #e8a20026}
+nav button{background:transparent;color:var(--t);white-space:nowrap;flex:1}nav button.on{background:var(--y)}
+main{margin-top:14px;animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #e8a20026;border:1px solid var(--line)}
+.empty{text-align:center;color:var(--mut);padding:28px 10px}
+input,textarea,select{font:inherit;width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--c);color:var(--t)}
+textarea{resize:vertical;min-height:70px}label.f{display:block;font-weight:700;font-size:13px;margin:10px 0 3px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.sp{flex:1}
+.meta{font-size:12px;color:var(--mut)}.post p{white-space:pre-wrap;margin:6px 0}
+.post img.pi{width:100%;max-height:420px;object-fit:cover;border-radius:12px}
+.cm{background:var(--c);border-radius:12px;padding:6px 10px;margin-top:6px;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chip{background:var(--c);border:2px solid var(--y);color:var(--t)}.chip.on{background:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer;display:block}
+.big{font-size:44px;font-family:Pacifico,cursive;color:var(--g);text-align:center}
+.tl{border-left:4px solid var(--y);margin-left:8px;padding-left:16px}.tl .card{position:relative}.tl .card::before{content:"🌻";position:absolute;left:-34px;top:10px;background:var(--c);border-radius:50%}
+.ov{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:9;overflow:auto}
+.box{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:460px}
+.lb{max-width:760px;text-align:center}.lb img{max-width:100%;max-height:60vh;border-radius:12px}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#4a2c0a;color:#fff;padding:8px 16px;border-radius:999px;display:none;z-index:20}
+footer{text-align:center;color:var(--mut);margin-top:20px;font-size:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="sf" viewBox="-50 -50 100 100"><g fill="#FFC926" stroke="#E8A200" stroke-width="1.5"><ellipse cx="0" cy="-30" rx="9" ry="18"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(30)"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(60)"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(90)"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(120)"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(150)"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(180)"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(210)"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(240)"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(270)"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(300)"/><ellipse cx="0" cy="-30" rx="9" ry="18" transform="rotate(330)"/></g><circle r="17" fill="#6b3d12"/><circle r="10" fill="#4a2c0a"/></symbol></defs></svg>
+<div class="wrap">
+ <div class="cover">
+  <svg viewBox="0 0 900 230" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#fff3c2"/></linearGradient></defs>
+   <rect width="900" height="230" fill="url(#sky)"/><circle cx="780" cy="50" r="34" fill="#FFC926" opacity=".7"/>
+   <path d="M0 190 Q200 160 450 185 T900 170 V230 H0Z" fill="#8fb339"/>
+   <g stroke="#5f8a1f" stroke-width="5"><path d="M80 230V150M230 230V135M380 230V155M540 230V140M700 230V150M840 230V135"/></g>
+   <use href="#sf" x="30" y="100" width="100" height="100"/><use href="#sf" x="180" y="82" width="100" height="100"/><use href="#sf" x="330" y="105" width="100" height="100"/><use href="#sf" x="490" y="90" width="100" height="100"/><use href="#sf" x="650" y="100" width="100" height="100"/><use href="#sf" x="790" y="82" width="100" height="100"/></svg>
+  <div class="brand">🌻 Sunshine Corner</div><div id="petals"></div>
+ </div>
+ <label class="av" id="av" tabindex="0"><span>Change photo</span><input type="file" accept="image/*" id="avIn" hidden></label>
+ <section class="info"><div><h1 id="nm"></h1><p class="tag" id="tg"></p><p class="rel" id="rl"></p></div>
+  <div class="row"><button class="ghost" id="edP">✏️ Edit profile</button><button class="ghost" id="bk">💾 Backup</button></div></section>
+ <nav id="tabs"></nav>
+ <main id="main"></main>
+ <footer id="ft"></footer>
+</div>
+<div id="toast"></div><div id="ov" class="ov" style="display:none"></div>
+<script>
+// ---------- State & storage (IndexedDB, with localStorage fallback) ----------
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const $=s=>document.querySelector(s);
+const fd=t=>new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
+const DEF=()=>({p:{name:'Xiao',tag:'My baobae 🌻',me:'Jv',av:'',bday:'',ann:'',fl:'',food:'',song:'',place:''},posts:[],photos:[],albums:[],why:[],story:[]});
+let S=DEF(),tab='wall',alb='All',pend=null,lbList=[],lbI=0,armed=null;
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('sunflower',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function load(){try{const d=await idb();return await new Promise(res=>{const q=d.transaction('k').objectStore('k').get('s');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}catch(e){try{return JSON.parse(localStorage.getItem('sf')||'null')}catch(e2){return null}}}
+async function save(){try{const d=await idb();d.transaction('k','readwrite').objectStore('k').put(S,'s')}catch(e){try{localStorage.setItem('sf',JSON.stringify(S))}catch(e2){toast('Storage is full or unavailable')}}}
+function merge(o){const d=DEF();S=Object.assign(d,o||{});S.p=Object.assign(d.p,(o&&o.p)||{})}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2400)}
+// resize + compress images so storage lasts
+const pack=(f,m=1200)=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.75))};i.onerror=()=>res(null);i.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)});
+
+// ---------- Modal helper ----------
+function modal(html,cls=''){const o=$('#ov');o.innerHTML='<div class="box '+cls+'">'+html+'</div>';o.style.display='flex';o.onclick=e=>{if(e.target===o)closeM()}}
+function closeM(){$('#ov').style.display='none';$('#ov').innerHTML='';lbList=[]}
+function form(title,fields,onSave){
+ modal('<h2>'+E(title)+'</h2>'+fields.map(f=>'<label class="f">'+E(f.l)+'</label>'+(f.t==='area'?'<textarea data-k="'+f.k+'">'+E(f.v)+'</textarea>':'<input data-k="'+f.k+'" type="'+(f.t||'text')+'" value="'+E(f.v)+'">')).join('')+'<div class="row"><span class="sp"></span><button class="ghost" id="mx">Cancel</button><button id="ms">Save</button></div>');
+ $('#mx').onclick=closeM;$('#ms').onclick=()=>{const v={};document.querySelectorAll('#ov [data-k]').forEach(e=>v[e.dataset.k]=e.value.trim());onSave(v);closeM()}}
+function two(key,fn){if(armed===key){armed=null;fn()}else{armed=key;toast('Tap again to confirm');setTimeout(()=>{if(armed===key)armed=null},2500)}}
+
+// ---------- Header / profile ----------
+function head(){const p=S.p;$('#nm').textContent=p.name;$('#tg').textContent=p.tag;$('#rl').textContent='💛 In a relationship with '+p.me;document.title=p.name+'’s Sunflower Profile';
+ $('#av').innerHTML=(p.av?'<img alt="Profile photo" src="'+p.av+'">':'🌻')+'<span>Change photo</span><input type="file" accept="image/*" id="avIn" hidden>';
+ $('#avIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;const d=await pack(f,420);if(d){S.p.av=d;save();head()}};
+ $('#ft').textContent='Made with 💛 by '+p.me+' for his favorite sunflower, '+p.name+'.'}
+$('#edP').onclick=()=>{const p=S.p;form('Edit profile',[{k:'name',l:'Her name',v:p.name},{k:'tag',l:'Tagline',v:p.tag},{k:'me',l:'Your name',v:p.me}],v=>{Object.assign(S.p,{name:v.name||p.name,tag:v.tag,me:v.me||p.me});save();head();show()})};
+// petals
+for(let i=0;i<12;i++){const s=document.createElement('i');s.className='petal';s.style.left=Math.random()*100+'%';s.style.animationDuration=7+Math.random()*7+'s';s.style.animationDelay=-Math.random()*10+'s';$('#petals').appendChild(s)}
+
+// ---------- Tabs ----------
+const TABS=[['wall','🌻 Timeline'],['photos','📷 Photos'],['about','💛 About'],['story','📖 Our Story']];
+function show(){$('#tabs').innerHTML=TABS.map(t=>'<button class="'+(t[0]===tab?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('');
+ const m=$('#main');m.innerHTML=({wall,photos,about,story})[tab]();m.style.animation='none';m.offsetHeight;m.style.animation=''}
+$('#tabs').onclick=e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;show()}};
+
+function wall(){const me=S.p.me;
+ let h='<div class="card"><textarea id="pt" placeholder="Write something for '+E(S.p.name)+'..."></textarea><div id="pp"></div><div class="row"><label class="btn ghost">📷 Add photo<input type="file" accept="image/*" id="pf" hidden></label><span class="sp"></span><button data-act="post">Post 💛</button></div></div>';
+ if(!S.posts.length)h+='<div class="card empty">No posts yet. Write your first sweet message 🌻</div>';
+ S.posts.forEach(p=>{h+='<div class="card post"><div class="meta"><b>'+E(me)+'</b> · '+fd(p.t)+'</div><p>'+E(p.x)+'</p>'+(p.img?'<img class="pi" alt="" src="'+p.img+'">':'')+
+ '<div class="row"><button class="sm ghost" data-act="like" data-id="'+p.id+'">❤️ '+(p.l||0)+'</button><span class="sp"></span><button class="sm ghost" data-act="delpost" data-id="'+p.id+'">🗑 Delete</button></div>'+
+ (p.c||[]).map(c=>'<div class="cm"><b>'+E(c.a)+':</b> '+E(c.x)+'</div>').join('')+
+ '<div class="row"><select style="width:auto" id="ca'+p.id+'"><option>'+E(me)+'</option><option>'+E(S.p.name)+'</option></select><input style="flex:1;min-width:120px" id="ci'+p.id+'" placeholder="Write a comment..."><button class="sm" data-act="cm" data-id="'+p.id+'">Send</button></div></div>'});
+ return h}
+
+function photos(){const list=S.photos.filter(p=>alb==='All'||p.al===alb);
+ let h='<div class="card"><div class="row"><label class="btn">⬆️ Upload photos<input type="file" accept="image/*" multiple id="up" hidden></label><button class="ghost" data-act="newalb">＋ New album</button></div><div class="chips">'+
+ ['All',...S.albums].map(a=>'<button class="sm chip '+(a===alb?'on':'')+'" data-act="alb" data-id="'+E(a)+'">'+E(a)+'</button>').join('')+'</div>';
+ if(alb!=='All')h+='<button class="sm ghost" data-act="delalb">Delete album “'+E(alb)+'” (keeps photos)</button>';
+ h+='</div>';
+ if(!list.length)return h+'<div class="card empty">No photos yet, upload your first memory 🌻</div>';
+ return h+'<div class="card"><div class="grid">'+list.map((p,i)=>'<img loading="lazy" alt="'+E(p.cap)+'" src="'+p.d+'" data-act="open" data-id="'+i+'">').join('')+'</div></div>'}
+
+function about(){const p=S.p;let days='';
+ if(p.ann){const n=Math.floor((Date.now()-new Date(p.ann+'T00:00:00'))/864e5);days='<div class="big">'+(n>=0?n:0)+'</div><p class="empty" style="padding:0">days together since '+new Date(p.ann+'T00:00:00').toLocaleDateString([], {dateStyle:'long'})+' 💛</p>'}
+ else days='<div class="empty">Set your anniversary date to start the days-together counter 🌻</div>';
+ const it=(l,v)=>'<p><b>'+l+':</b> '+(v?E(v):'<span class="meta">not added yet</span>')+'</p>';
+ return '<div class="card">'+days+'</div><div class="card"><div class="row"><h2 class="sp" style="font-size:22px">About '+E(p.name)+'</h2><button class="sm" data-act="edab">✏️ Edit</button></div>'+
+ it('🎂 Birthday',p.bday?new Date(p.bday+'T00:00:00').toLocaleDateString([], {dateStyle:'long'}):'')+it('🌻 Favorite flower',p.fl)+it('🍓 Favorite food',p.food)+it('🎵 Favorite song',p.song)+it('📍 Favorite place',p.place)+'</div>'+
+ '<div class="card"><h2 style="font-size:22px">Why I love her</h2>'+(S.why.length?'<ol>'+S.why.map(w=>'<li>'+E(w.x)+' <button class="sm ghost" data-act="delwhy" data-id="'+w.id+'">✕</button></li>').join('')+'</ol>':'<div class="empty">Nothing here yet. Add your first reason 🌻</div>')+
+ '<div class="row"><input id="wi" style="flex:1" placeholder="Because..."><button data-act="addwhy">Add</button></div></div>'}
+
+function story(){const l=[...S.story].sort((a,b)=>b.d.localeCompare(a.d));
+ let h='<div class="card"><button data-act="addst">＋ Add a special moment</button></div>';
+ if(!l.length)return h+'<div class="card empty">No moments yet. Add the day you first met 🌻</div>';
+ return h+'<div class="tl">'+l.map(s=>'<div class="card"><div class="meta">'+(s.d?new Date(s.d+'T00:00:00').toLocaleDateString([], {dateStyle:'long'}):'')+'</div><b>'+E(s.ti)+'</b><p>'+E(s.x)+'</p><button class="sm ghost" data-act="delst" data-id="'+s.id+'">🗑 Delete</button></div>').join('')+'</div>'}
+
+// ---------- Lightbox ----------
+function lb(){const p=lbList[lbI];if(!p)return closeM();
+ modal('<img alt="'+E(p.cap)+'" src="'+p.d+'"><input id="lc" placeholder="Add a caption..." value="'+E(p.cap)+'" style="margin-top:10px"><div class="row"><button class="sm" id="lp">◀</button><span class="sp meta">'+(lbI+1)+' / '+lbList.length+'</span><button class="sm" id="ln">▶</button></div><div class="row"><button class="sm ghost" id="ld">🗑 Delete</button><span class="sp"></span><button class="ghost sm" id="lx">Close</button></div>','lb');
+ $('#lc').onchange=e=>{p.cap=e.target.value.trim();save()};
+ $('#lp').onclick=()=>{lbI=(lbI-1+lbList.length)%lbList.length;lb()};$('#ln').onclick=()=>{lbI=(lbI+1)%lbList.length;lb()};
+ $('#lx').onclick=()=>{closeM();show()};
+ $('#ld').onclick=()=>two('ph'+p.id,()=>{S.photos=S.photos.filter(x=>x.id!==p.id);lbList.splice(lbI,1);lbI=Math.min(lbI,lbList.length-1);save();lbList.length?lb():(closeM(),show())})}
+document.addEventListener('keydown',e=>{if(lbList.length&&$('#ov').style.display==='flex'){if(e.key==='ArrowRight')$('#ln')?.click();if(e.key==='ArrowLeft')$('#lp')?.click();if(e.key==='Escape'){closeM();show()}}});
+
+// ---------- Actions ----------
+$('#main').addEventListener('change',async e=>{
+ if(e.target.id==='pf'){const f=e.target.files[0];if(f){pend=await pack(f);$('#pp').innerHTML=pend?'<img class="pi" alt="" style="max-height:160px;border-radius:12px;margin-top:8px" src="'+pend+'">':''}}
+ if(e.target.id==='up'){const fs=[...e.target.files];toast('Adding '+fs.length+' photo(s)...');for(const f of fs){const d=await pack(f);if(d)S.photos.unshift({id:uid(),d,cap:'',al:alb==='All'?'':alb})}await save();show();toast('Photos added 🌻')}});
+$('#main').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==='post'){const x=$('#pt').value.trim();if(!x&&!pend)return toast('Write something first');S.posts.unshift({id:uid(),t:Date.now(),x,img:pend,l:0,c:[]});pend=null;save();show()}
+ if(a==='like'){const p=S.posts.find(p=>p.id===id);p.l=(p.l||0)+1;save();show()}
+ if(a==='delpost')two('p'+id,()=>{S.posts=S.posts.filter(p=>p.id!==id);save();show()});
+ if(a==='cm'){const x=$('#ci'+id).value.trim();if(!x)return;const p=S.posts.find(p=>p.id===id);(p.c=p.c||[]).push({a:$('#ca'+id).value,x});save();show()}
+ if(a==='alb'){alb=id;show()}
+ if(a==='newalb')form('New album',[{k:'n',l:'Album name',v:''}],v=>{if(v.n&&!S.albums.includes(v.n)){S.albums.push(v.n);alb=v.n;save();show()}});
+ if(a==='delalb')two('al',()=>{S.albums=S.albums.filter(x=>x!==alb);S.photos.forEach(p=>{if(p.al===alb)p.al=''});alb='All';save();show()});
+ if(a==='open'){lbList=S.photos.filter(p=>alb==='All'||p.al===alb);lbI=+id;lb()}
+ if(a==='edab'){const p=S.p;form('Edit About',[{k:'bday',l:'Birthday',t:'date',v:p.bday},{k:'ann',l:'Anniversary date',t:'date',v:p.ann},{k:'fl',l:'Favorite flower',v:p.fl},{k:'food',l:'Favorite food',v:p.food},{k:'song',l:'Favorite song',v:p.song},{k:'place',l:'Favorite place',v:p.place}],v=>{Object.assign(S.p,v);save();show()})}
+ if(a==='addwhy'){const x=$('#wi').value.trim();if(x){S.why.push({id:uid(),x});save();show()}}
+ if(a==='delwhy'){S.why=S.why.filter(w=>w.id!==id);save();show()}
+ if(a==='addst')form('Add a special moment',[{k:'d',l:'Date',t:'date',v:''},{k:'ti',l:'Title',v:''},{k:'x',l:'What happened?',t:'area',v:''}],v=>{if(v.ti){S.story.push({id:uid(),d:v.d,ti:v.ti,x:v.x});save();show()}});
+ if(a==='delst')two('s'+id,()=>{S.story=S.story.filter(s=>s.id!==id);save();show()})});
+
+// ---------- Backup (copy / paste, no downloads needed) ----------
+$('#bk').onclick=()=>{modal('<h2>Backup</h2><p class="meta">Copy this text and keep it somewhere safe (notes, email to yourself). To restore, paste a backup here or load a saved file, then tap Restore.</p><textarea id="bt" style="min-height:140px">'+E(JSON.stringify(S))+'</textarea><div class="row"><button id="bc">Copy backup</button><label class="btn ghost">Load file<input type="file" id="bf" hidden></label><button class="ghost" id="br">Restore</button><span class="sp"></span><button class="ghost" id="bx">Close</button></div>');
+ $('#bx').onclick=closeM;
+ $('#bc').onclick=async()=>{const t=$('#bt');t.select();try{await navigator.clipboard.writeText(t.value);toast('Backup copied 💛')}catch(e){document.execCommand&&document.execCommand('copy');toast('Selected. Press copy on your keyboard')}};
+ $('#bf').onchange=e=>{const f=e.target.files[0];if(f){const r=new FileReader();r.onload=()=>{$('#bt').value=r.result};r.readAsText(f)}};
+ $('#br').onclick=()=>two('rs',()=>{try{const o=JSON.parse($('#bt').value);if(!o||!o.p)throw 0;merge(o);save();closeM();head();show();toast('Restored 🌻')}catch(e){toast('That backup could not be read')}})};
+
+// ---------- Start ----------
+(async()=>{merge(await load());head();show()})();
+</script>
+</body>
+</html>
